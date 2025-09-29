@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>征集临终遗言</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32', // 绿色主色调
+                        secondary: '#F5F5F5',
+                        neutral: '#757575',
+                    },
+                    fontFamily: {
+                        'fangzheng': ['"方正公文黑体"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            }
+            .btn-hover {
+                transition: all 0.3s ease;
+            }
+            .btn-hover:hover {
+                transform: scale(1.05);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+            .petal {
+                position: absolute;
+                width: 20px;
+                height: 20px;
+                border-radius: 50% 0;
+                transform-origin: bottom right;
+                transition: all 0.3s ease;
+            }
+            .flower:hover .petal {
+                transform: rotate(0deg) scale(1.2);
+            }
+            .message-scroll {
+                scrollbar-width: thin;
+            }
+            .message-scroll::-webkit-scrollbar {
+                width: 4px;
+            }
+            .message-scroll::-webkit-scrollbar-thumb {
+                background-color: rgba(46, 125, 50, 0.3);
+                border-radius: 2px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen font-sans">
+    <div class="container mx-auto px-4 py-8 flex flex-col md:flex-row">
+        <!-- 左侧主要内容区 - 占3/4 -->
+        <div class="w-full md:w-3/4 flex flex-col items-center justify-center px-4 py-8">
+            <!-- 标题 -->
+            <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-fangzheng text-center mb-12 text-gray-800 font-bold">
+                征集临终遗言
+            </h1>
+            
+            <!-- 功能按钮 -->
+            <div id="main-button" class="relative w-48 h-48 md:w-64 md:h-64 rounded-full bg-primary flex items-center justify-center cursor-pointer shadow-lg btn-hover mb-12 group">
+                <!-- 大树图标 -->
+                <i class="fa fa-tree text-white text-[clamp(3rem,8vw,5rem)] relative z-10 transition-all duration-300 group-hover:scale-110"></i>
+                <!-- 悬停提示 -->
+                <div class="absolute inset-0 flex items-center justify-center text-white text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    点击
+                </div>
+            </div>
+            
+            <!-- 说明文字 -->
+            <div class="text-center text-gray-700 text-[clamp(1rem,2vw,1.25rem)] leading-relaxed max-w-2xl">
+                <p class="mb-4">如果您在临终前需要倾诉，请放心地把您的话托付给我，以便轻装上路。</p>
+                <p class="mb-4">我们与世界签下了死亡契约，但可以把爱和智慧留下。</p>
+                <p>天空没有鸟的痕迹，让我们知道你曾经飞过。</p>
+            </div>
+            
+            <!-- 底部隐私说明 -->
+            <div class="absolute bottom-6 left-0 right-0 text-center text-gray-600 text-sm px-4">
+                我们尊重并保护您的隐私，请您放心！如需任何帮助请联系15820556977@163.com。
+            </div>
+        </div>
+        
+        <!-- 右侧留言展示区 - 占1/4 -->
+        <div class="w-full md:w-1/4 bg-secondary rounded-lg p-6 mt-8 md:mt-0 md:ml-4 h-[60vh] md:h-[80vh] overflow-y-auto message-scroll">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-300">近期留言</h2>
+            <div id="message-container" class="space-y-6">
+                <!-- 留言将通过JS动态加载 -->
+                <!-- 示例留言 -->
+                <div class="bg-white p-4 rounded-lg shadow-sm">
+                    <p class="text-gray-700 italic">"生命中最珍贵的不是我们拥有的物质，而是我们爱过的人和经历过的时光。"</p>
+                    <div class="mt-2 text-xs text-gray-500">
+                        <span>年龄：78</span> · <span>地域：北京</span> · <span>性别：男</span>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-sm">
+                    <p class="text-gray-700 italic">"给我的孩子们：勇敢去生活，去爱，去犯错，去成长。妈妈永远在你们心中。"</p>
+                    <div class="mt-2 text-xs text-gray-500">
+                        <span>年龄：62</span> · <span>地域：上海</span> · <span>性别：女</span>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-sm">
+                    <p class="text-gray-700 italic">"这一生，我没有遗憾。感谢所有陪伴过我的人，再见了。"</p>
+                    <div class="mt-2 text-xs text-gray-500">
+                        <span>年龄：85</span> · <span>地域：广州</span> · <span>性别：男</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 管理员入口：七色花 -->
+    <div id="admin-entrance" class="fixed bottom-8 right-8 cursor-pointer z-50">
+        <div class="flower relative w-16 h-16">
+            <!-- 七个不同颜色的花瓣 -->
+            <div class="petal bg-red-500" style="transform: rotate(0deg);"></div>
+            <div class="petal bg-orange-500" style="transform: rotate(51.4deg);"></div>
+            <div class="petal bg-yellow-500" style="transform: rotate(102.8deg);"></div>
+            <div class="petal bg-green-500" style="transform: rotate(154.2deg);"></div>
+            <div class="petal bg-blue-500" style="transform: rotate(205.6deg);"></div>
+            <div class="petal bg-indigo-500" style="transform: rotate(257deg);"></div>
+            <div class="petal bg-purple-500" style="transform: rotate(308.4deg);"></div>
+            <!-- 花心 -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-yellow-300"></div>
+        </div>
+    </div>
+    
+    <!-- 留言表单弹窗 -->
+    <div id="message-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg w-full max-w-md p-6 shadow-2xl transform transition-all">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-fangzheng text-gray-800">临终遗言</h2>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="message-form">
+                <!-- 您的话 -->
+                <div class="mb-6">
+                    <label for="message" class="block text-gray-700 mb-2 font-medium">您的话 <span class="text-red-500">*</span></label>
+                    <textarea id="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" required placeholder="请输入您想留下的话..."></textarea>
+                </div>
+                
+                <!-- 个人信息 -->
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2 font-medium">您的信息（选填）</label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <input type="number" id="age" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="年龄">
+                        </div>
+                        <div>
+                            <input type="text" id="location" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="地域">
+                        </div>
+                        <div>
+                            <select id="gender" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">性别</option>
+                                <option value="男">男</option>
+                                <option value="女">女</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 联系方式 -->
+                <div class="mb-6">
+                    <label for="contact" class="block text-gray-700 mb-2 font-medium">联系方式（选填）</label>
+                    <input type="text" id="contact" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="邮箱或电话号码">
+                </div>
+                
+                <p class="text-gray-600 text-center mb-6 italic">谢谢您的话，我们永远记得！</p>
+                
+                <!-- 按钮 -->
+                <div class="flex justify-end gap-3">
+                    <button type="button" id="cancel-btn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">取消</button>
+                    <button type="button" id="save-btn" class="px-4 py-2 border border-primary bg-primary/10 rounded-lg text-primary hover:bg-primary/20 transition-colors">保存</button>
+                    <button type="submit" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">提交</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 管理员登录弹窗 -->
+    <div id="admin-login-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg w-full max-w-sm p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-semibold text-gray-800">管理员登录</h2>
+                <button id="close-login" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="username" class="block text-gray-700 mb-2">账号</label>
+                    <input type="text" id="username" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-700 mb-2">密码</label>
+                    <input type="password" id="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+                
+                <button type="submit" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary/90 transition-colors">登录</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 管理员后台页面 -->
+    <div id="admin-panel" class="fixed inset-0 bg-white z-50 hidden overflow-auto">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-2xl font-bold text-gray-800">管理员后台</h1>
+                <div class="flex gap-4">
+                    <button id="change-password-btn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                        修改密码
+                    </button>
+                    <button id="logout-btn" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors">
+                        退出登录
+                    </button>
+                </div>
+            </div>
+            
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">所有留言</h2>
+            
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white border border-gray-200">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="py-3 px-4 border-b text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                            <th class="py-3 px-4 border-b text-left text-xs font-medium text-gray-500 uppercase tracking-wider">留言内容</th>
+                            <th class="py-3 px-4 border-b text-left text-xs font-medium text-gray-500 uppercase tracking-wider">年龄</th>
+                            <th class="py-3 px-4 border-b text-left text-xs font-medium text-gray-500 uppercase tracking-wider">地域</th>
+                            <th class="py-3 px-4 border-b text-left text-xs font-medium text-gray-500 uppercase tracking-wider">性别</th>
+                            <th class="py-3 px-4 border-b text-left text-xs font-medium text-gray-500 uppercase tracking-wider">联系方式</th>
+                            <th class="py-3 px-4 border-b text-left text-xs font-medium text-gray-500 uppercase tracking-wider">提交时间</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-messages" class="divide-y divide-gray-200">
+                        <!-- 留言数据将通过JS动态加载 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 修改密码弹窗 -->
+    <div id="change-password-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg w-full max-w-sm p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-semibold text-gray-800">修改密码</h2>
+                <button id="close-change-password" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="change-password-form">
+                <div class="mb-4">
+                    <label for="old-password" class="block text-gray-700 mb-2">原密码</label>
+                    <input type="password" id="old-password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="new-password" class="block text-gray-700 mb-2">新密码</label>
+                    <input type="password" id="new-password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="confirm-password" class="block text-gray-700 mb-2">确认新密码</label>
+                    <input type="password" id="confirm-password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+                
+                <button type="submit" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary/90 transition-colors">保存修改</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 存储数据的数组
+        let messages = [
+            {
+                id: 1,
+                content: "生命中最珍贵的不是我们拥有的物质，而是我们爱过的人和经历过的时光。",
+                age: 78,
+                location: "北京",
+                gender: "男",
+                contact: "",
+                time: "2023-05-10 14:30"
+            },
+            {
+                id: 2,
+                content: "给我的孩子们：勇敢去生活，去爱，去犯错，去成长。妈妈永远在你们心中。",
+                age: 62,
+                location: "上海",
+                gender: "女",
+                contact: "mother@example.com",
+                time: "2023-05-12 09:15"
+            },
+            {
+                id: 3,
+                content: "这一生，我没有遗憾。感谢所有陪伴过我的人，再见了。",
+                age: 85,
+                location: "广州",
+                gender: "男",
+                contact: "",
+                time: "2023-05-15 16:45"
+            }
+        ];
+        
+        // 管理员账号密码
+        let admin = {
+            username: "cc",
+            password: "cc915504218"
+        };
+        
+        // DOM元素
+        const mainButton = document.getElementById('main-button');
+        const messageModal = document.getElementById('message-modal');
+        const closeModal = document.getElementById('close-modal');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const saveBtn = document.getElementById('save-btn');
+        const messageForm = document.getElementById('message-form');
+        const messageContainer = document.getElementById('message-container');
+        const adminEntrance = document.getElementById('admin-entrance');
+        const adminLoginModal = document.getElementById('admin-login-modal');
+        const closeLogin = document.getElementById('close-login');
+        const loginForm = document.getElementById('login-form');
+        const adminPanel = document.getElementById('admin-panel');
+        const logoutBtn = document.getElementById('logout-btn');
+        const adminMessages = document.getElementById('admin-messages');
+        const changePasswordBtn = document.getElementById('change-password-btn');
+        const changePasswordModal = document.getElementById('change-password-modal');
+        const closeChangePassword = document.getElementById('close-change-password');
+        const changePasswordForm = document.getElementById('change-password-form');
+        
+        // 打开留言表单
+        mainButton.addEventListener('click', () => {
+            messageModal.classList.remove('hidden');
+        });
+        
+        // 关闭留言表单
+        function closeMessageModal() {
+            messageModal.classList.add('hidden');
+        }
+        
+        closeModal.addEventListener('click', closeMessageModal);
+        cancelBtn.addEventListener('click', closeMessageModal);
+        
+        // 保存草稿（本地存储）
+        saveBtn.addEventListener('click', () => {
+            const message = document.getElementById('message').value;
+            const age = document.getElementById('age').value;
+            const location = document.getElementById('location').value;
+            const gender = document.getElementById('gender').value;
+            const contact = document.getElementById('contact').value;
+            
+            const draft = { message, age, location, gender, contact };
+            localStorage.setItem('messageDraft', JSON.stringify(draft));
+            
+            alert('草稿已保存');
+        });
+        
+        // 加载草稿
+        window.addEventListener('load', () => {
+            const draft = localStorage.getItem('messageDraft');
+            if (draft) {
+                const { message, age, location, gender, contact } = JSON.parse(draft);
+                document.getElementById('message').value = message;
+                document.getElementById('age').value = age;
+                document.getElementById('location').value = location;
+                document.getElementById('gender').value = gender;
+                document.getElementById('contact').value = contact;
+            }
+            
+            // 初始化留言列表
+            renderMessages();
+            renderAdminMessages();
+        });
+        
+        // 提交留言
+        messageForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const message = document.getElementById('message').value;
+            const age = document.getElementById('age').value;
+            const location = document.getElementById('location').value;
+            const gender = document.getElementById('gender').value;
+            const contact = document.getElementById('contact').value;
+            
+            // 创建新留言对象
+            const newMessage = {
+                id: messages.length + 1,
+                content: message,
+                age: age || '',
+                location: location || '',
+                gender: gender || '',
+                contact: contact || '',
+                time: new Date().toLocaleString()
+            };
+            
+            // 添加到数组
+            messages.unshift(newMessage);
+            
+            // 清空表单和草稿
+            messageForm.reset();
+            localStorage.removeItem('messageDraft');
+            
+            // 关闭弹窗
+            closeMessageModal();
+            
+            // 更新留言列表
+            renderMessages();
+            renderAdminMessages();
+            
+            alert('感谢您的留言，我们会永远记得！');
+        });
+        
+        // 渲染用户端留言列表
+        function renderMessages() {
+            messageContainer.innerHTML = '';
+            
+            // 只显示最近5条
+            const recentMessages = messages.slice(0, 5);
+            
+            recentMessages.forEach(msg => {
+                const messageElement = document.createElement('div');
+                messageElement.className = 'bg-white p-4 rounded-lg shadow-sm';
+                
+                let infoHtml = '';
+                if (msg.age || msg.location || msg.gender) {
+                    infoHtml = `<div class="mt-2 text-xs text-gray-500">`;
+                    if (msg.age) infoHtml += `<span>年龄：${msg.age}</span> · `;
+                    if (msg.location) infoHtml += `<span>地域：${msg.location}</span> · `;
+                    if (msg.gender) infoHtml += `<span>性别：${msg.gender}</span>`;
+                    infoHtml += `</div>`;
+                }
+                
+                messageElement.innerHTML = `
+                    <p class="text-gray-700 italic">"${msg.content}"</p>
+                    ${infoHtml}
+                `;
+                
+                messageContainer.appendChild(messageElement);
+            });
+        }
+        
+        // 打开管理员登录
+        adminEntrance.addEventListener('click', () => {
+            adminLoginModal.classList.remove('hidden');
+        });
+        
+        // 关闭管理员登录
+        closeLogin.addEventListener('click', () => {
+            adminLoginModal.classList.add('hidden');
+        });
+        
+        // 管理员登录
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === admin.username && password === admin.password) {
+                adminLoginModal.classList.add('hidden');
+                adminPanel.classList.remove('hidden');
+                loginForm.reset();
+            } else {
+                alert('账号或密码错误');
+            }
+        });
+        
+        // 退出登录
+        logoutBtn.addEventListener('click', () => {
+            adminPanel.classList.add('hidden');
+        });
+        
+        // 渲染管理员端留言列表
+        function renderAdminMessages() {
+            adminMessages.innerHTML = '';
+            
+            messages.forEach(msg => {
+                const row = document.createElement('tr');
+                row.className = msg.id % 2 === 0 ? 'bg-gray-50' : 'bg-white';
+                
+                row.innerHTML = `
+                    <td class="py-3 px-4">${msg.id}</td>
+                    <td class="py-3 px-4 max-w-xs truncate">${msg.content}</td>
+                    <td class="py-3 px-4">${msg.age || '-'}</td>
+                    <td class="py-3 px-4">${msg.location || '-'}</td>
+                    <td class="py-3 px-4">${msg.gender || '-'}</td>
+                    <td class="py-3 px-4">${msg.contact || '-'}</td>
+                    <td class="py-3 px-4 text-sm text-gray-500">${msg.time}</td>
+                `;
+                
+                adminMessages.appendChild(row);
+            });
+        }
+        
+        // 打开修改密码弹窗
+        changePasswordBtn.addEventListener('click', () => {
+            changePasswordModal.classList.remove('hidden');
+        });
+        
+        // 关闭修改密码弹窗
+        closeChangePassword.addEventListener('click', () => {
+            changePasswordModal.classList.add('hidden');
+        });
+        
+        // 修改密码
+        changePasswordForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const oldPassword = document.getElementById('old-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (oldPassword !== admin.password) {
+                alert('原密码错误');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                alert('两次输入的新密码不一致');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                alert('密码长度不能少于6位');
+                return;
+            }
+            
+            admin.password = newPassword;
+            changePasswordModal.classList.add('hidden');
+            changePasswordForm.reset();
+            alert('密码修改成功，请重新登录');
+            adminPanel.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
